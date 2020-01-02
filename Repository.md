@@ -78,3 +78,7 @@ public T findOne(ID id) {
  return type == null ? em.find(domainType, id, hints) : em.find(domainType, id, type, hints);
 }
 ```
+At a bare minimum, be very careful when using `entityManager.getReference()` in your code. The proxy reference returned in not very easy to work with and might be error prone:
+ * it's not null but not pointing to an existing entity
+ * `getId()` would return id passed in as a primary key
+ * access to any other getters will throw `EntityNotFoundException`
